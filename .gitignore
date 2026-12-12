@@ -29,3 +29,10 @@ Thumbs.db
 dist/
 build/
 *.egg-info/
+
+# Large and unused original data files
+data/panel_hourly.dta
+data/visit_level.dta
+
+# Backup of the example notebook
+project_original_example.ipynb
