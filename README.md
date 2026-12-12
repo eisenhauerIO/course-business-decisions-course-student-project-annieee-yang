@@ -1,10 +1,32 @@
-[![Run Notebook](https://github.com/eisenhauerIO/projects-businss-decisions/actions/workflows/run-notebook.yml/badge.svg)](https://github.com/eisenhauerIO/projects-businss-decisions/actions/workflows/run-notebook.yml)
+[![Run Notebook](https://github.com/eisenhauerIO/course-business-decisions-course-student-project-annieee-yang/actions/workflows/run-notebook.yml/badge.svg)](https://github.com/eisenhauerIO/course-business-decisions-course-student-project-annieee-yang/actions/workflows/run-notebook.yml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-## Project Example
+## ECON 481 Replication Project
 
-The notebook project.ipynb contains an example project by [Annica Gehlen](https://github.com/amageh) from the 2019 iteration of the [OSE data science](https://github.com/OpenSourceEconomics/ose-course-data-science) class at Bonn University. It replicates the results from the following paper:
+The notebook `project.ipynb` contains my replication project for ECON 481 at the University of Washington. It replicates selected results from the following paper:
 
-* Lindo, J. M., Sanders, N. J., & Oreopoulos, P. (2010). [Ability, Gender, and Performance Standards: Evidence from Academic Probation](https://www.aeaweb.org/articles?id=10.1257/app.2.2.95). *American Economic Journal: Applied Economics*, 2(2), 95-117.
+* Carrera, M., Royer, H., Stehr, M., Sydnor, J., & Taubinsky, D. (2018). [The Limits of Simple Implementation Intentions: Evidence from a Field Experiment on Making Plans to Exercise](https://www.montana.edu/carrera/documents/JHE_Implementation_intentions.pdf). *Journal of Health Economics*, 62, 95–104.
 
-Lindo et al. (2010) examine the effects of academic probation on student outcomes using a regression discontinuity design. The analysis is based on data from a large Canadian university and evaluates whether academic probation is successful in improving the performance of low scoring students. Consistent with a model of performance standards, the authors find that being placed on probation in the first year of university induces some students to drop out of school while it improves the grades of students who continue their studies. In a more general sense, academic probation can offer insights into how agents respond to negative incentives and the threat of punishment in a real-world context.
+Carrera et al. (2018) examine whether making specific exercise plans can increase gym attendance through a randomized field experiment. The authors find that planned gym visits are positively associated with actual attendance, but asking people to make plans does not significantly increase their total gym visits.
+
+In this project, I use Python and the original replication data to reproduce Table 1a, Tables 2a and 2b, the first two columns of Table 3, and Figures 1 and 2. I also test different regression specifications and explore whether the treatment effect varies with previous gym attendance. My results are consistent with the main findings of the original paper.
+
+## Data
+
+The original data and Stata code are available on [Figshare](https://figshare.com/s/4ce64b8431efa53fe4fa).
+
+The following datasets from the original replication package are used in this project:
+
+- `person_level.dta`
+- `panel_aggregate.dta`
+- `panel_daily.dta`
+- `panel_hourly.dta.gz`
+
+The hourly dataset is compressed to reduce its file size. Python reads the compressed file directly, so there is no need to extract it before running the notebook.
+
+The original data are provided by Carrera et al. (2018) under the [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/).
+## Reproducibility
+
+The required datasets are included in the `data/` folder, and the Python dependencies are listed in `environment.yml`.
+
+To reproduce the results, set up the environment and run all cells in `project.ipynb` from top to bottom.
